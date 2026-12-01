@@ -2,6 +2,11 @@
 
 这是一个本地优先的个人财务记录工具，同时支持电脑网页和 Android App。账户、余额、流水和汇率首先可靠保存在当前设备；登录账号只比较本机与云端数据，不会自动用云端覆盖本机记录。
 
+## 在线使用
+
+- 网页版：<https://wangaki973.github.io/finance-tracker-web/>
+- Android 安装包：见仓库的 [Releases](https://github.com/wangaki973/finance-tracker-web/releases)
+
 ## 当前能力
 
 - 流动资金、赚钱、理财和个人资料 4 个页面。
@@ -25,7 +30,8 @@
 ## 本地开发
 
 ```bash
-cd /Users/wyq/finance-tracker
+git clone https://github.com/wangaki973/finance-tracker-web.git
+cd finance-tracker-web
 npm install
 npm run dev
 ```
