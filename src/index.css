@@ -1,0 +1,616 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 220 25% 97%;
+  --foreground: 222 44% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 44% 13%;
+  --primary: 222 42% 18%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 218 22% 92%;
+  --muted-foreground: 218 13% 42%;
+  --border: 220 18% 84%;
+  color-scheme: light;
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+  margin: 0;
+}
+
+html {
+  background: #f6f8fb;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 50% -8%, rgba(200, 244, 232, 0.34), transparent 26rem),
+    radial-gradient(circle at 35% 42%, rgba(224, 231, 255, 0.26), transparent 32rem),
+    #f7f9fc;
+  color: hsl(var(--foreground));
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+.wallet-app {
+  min-height: 100dvh;
+}
+
+.wallet-content {
+  width: min(100%, 34rem);
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding:
+    calc(max(env(safe-area-inset-top, 0px), var(--safe-area-inset-top, 0px)) + 0.9rem)
+    1rem
+    calc(max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) + 8.6rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.page-header {
+  padding: 0 0.25rem 0.85rem;
+}
+
+.page-kicker {
+  min-height: 1rem;
+  margin: 0 0 0.25rem;
+  color: #697386;
+  font-size: 0.67rem;
+  letter-spacing: 0.22em;
+}
+
+.page-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.page-title-row h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 7vw, 2rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.page-title-row strong {
+  color: #4d596c;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.category-stack {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.account-section {
+  padding: 0.82rem 0.78rem 0.9rem;
+  border: 1px solid rgba(192, 201, 215, 0.7);
+  border-radius: 1.35rem;
+  background: rgba(249, 251, 254, 0.54);
+}
+
+.account-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0 0.15rem 0.62rem;
+}
+
+.account-section-heading h2 {
+  margin: 0;
+  color: #475266;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.account-section-total {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #5a6679;
+}
+
+.account-section-total strong {
+  font-size: 0.92rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.account-section-total button {
+  width: 1.7rem;
+  height: 1.7rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-size: 1.75rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.surface-item {
+  min-height: 3.1rem;
+  border-color: rgba(194, 203, 216, 0.7) !important;
+  background: rgba(255, 255, 255, 0.76) !important;
+  box-shadow: none !important;
+}
+
+.profile-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2.25rem 1.5rem;
+  border: 1px solid rgba(192, 201, 215, 0.7);
+  border-radius: 1.5rem;
+  background: rgba(255, 255, 255, 0.66);
+  text-align: center;
+}
+
+.profile-icon {
+  display: grid;
+  width: 4.5rem;
+  height: 4.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #e9edf4;
+}
+
+.profile-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.profile-panel h2 {
+  margin: 1rem 0 0.5rem;
+  font-size: 1.35rem;
+}
+
+.profile-panel p {
+  max-width: 24rem;
+  margin: 0;
+  color: #687386;
+  font-size: 0.9rem;
+  line-height: 1.75;
+}
+
+.profile-total {
+  display: grid;
+  width: 100%;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  border: 1px solid rgba(192, 201, 215, 0.78);
+  border-radius: 1.15rem;
+  background: linear-gradient(135deg, rgba(233, 237, 244, 0.9), rgba(255, 255, 255, 0.82));
+}
+
+.profile-total span {
+  color: #687386;
+  font-size: 0.82rem;
+}
+
+.profile-total-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.profile-total-heading button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #687386;
+}
+
+.profile-total-heading button:active {
+  background: rgba(104, 115, 134, 0.12);
+}
+
+.profile-total-heading svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.profile-total strong {
+  color: #172033;
+  font-size: clamp(1.75rem, 8vw, 2.3rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.profile-total small {
+  color: #7a8495;
+  font-size: 0.72rem;
+}
+
+.settings-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: #172033;
+  color: white;
+}
+
+.install-button {
+  margin-bottom: -0.75rem;
+  background: #e9edf4;
+  color: #172033;
+}
+
+.cloud-panel,
+.cloud-login {
+  width: 100%;
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid rgba(192, 201, 215, 0.78);
+  border-radius: 1rem;
+  background: rgba(247, 249, 252, 0.9);
+  text-align: left;
+}
+
+.cloud-panel {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.cloud-panel > svg,
+.cloud-login-heading > svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.cloud-panel-copy,
+.cloud-login-heading > div {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  gap: 0.2rem;
+}
+
+.cloud-panel strong,
+.cloud-login strong {
+  font-size: 0.9rem;
+}
+
+.cloud-panel span,
+.cloud-login span {
+  overflow: hidden;
+  color: #687386;
+  font-size: 0.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cloud-panel-muted {
+  color: #687386;
+}
+
+.cloud-icon-button {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.cloud-icon-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.cloud-login-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.cloud-login input {
+  width: 100%;
+  height: 2.7rem;
+  margin-top: 0.55rem;
+  padding: 0 0.8rem;
+  border: 1px solid #d4dae4;
+  border-radius: 0.7rem;
+  outline: none;
+  background: white;
+  font-size: 0.85rem;
+}
+
+.cloud-login input:focus {
+  border-color: #7b879a;
+}
+
+.cloud-form-message {
+  margin-top: 0.65rem !important;
+  color: #b42318 !important;
+  font-size: 0.78rem !important;
+  line-height: 1.5 !important;
+}
+
+.cloud-login-actions {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.cloud-login-actions button {
+  display: flex;
+  min-height: 2.55rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.55rem 0.65rem;
+  border: 0;
+  border-radius: 0.7rem;
+  background: #e4e8ef;
+  font-size: 0.75rem;
+}
+
+.cloud-login-actions button:first-child {
+  background: #172033;
+  color: white;
+}
+
+.cloud-login-actions button:disabled {
+  opacity: 0.55;
+}
+
+.cloud-login-actions svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.sync-panel {
+  display: grid;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+.sync-panel .cloud-login-heading {
+  margin-bottom: 0;
+}
+
+.sync-times {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: rgba(228, 232, 239, 0.55);
+}
+
+.sync-times span {
+  overflow: visible;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-overflow: clip;
+  white-space: normal;
+}
+
+.sync-actions {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.sync-actions button {
+  display: flex;
+  width: 100%;
+  min-height: 2.7rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #d4dae4;
+  border-radius: 0.75rem;
+  background: white;
+  color: #172033;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.sync-actions button[data-recommended="true"] {
+  border-color: #172033;
+  background: #172033;
+  color: white;
+}
+
+.sync-actions button:disabled {
+  opacity: 0.55;
+}
+
+.sync-actions svg {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.update-panel {
+  display: grid;
+  align-items: stretch;
+  gap: 0.85rem;
+}
+
+.update-panel .cloud-login-heading {
+  margin-bottom: 0;
+}
+
+.update-panel > .settings-button {
+  width: 100%;
+  justify-content: center;
+  margin-top: 0;
+  white-space: nowrap;
+}
+
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.settings-button svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.rate-list {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  color: #7a8495;
+  font-size: 0.78rem;
+}
+
+.wealth-quote {
+  margin-top: auto;
+  padding: 2.5rem 0 1rem;
+  text-align: center;
+}
+
+.wealth-quote p,
+.wealth-quote span {
+  display: block;
+  margin: 0;
+  color: #788396;
+}
+
+.wealth-quote p {
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+}
+
+.wealth-quote span {
+  margin-top: 0.45rem;
+  font-size: 0.72rem;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 40;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  padding:
+    0.45rem
+    max(1rem, env(safe-area-inset-right, 0px), var(--safe-area-inset-right, 0px))
+    calc(max(env(safe-area-inset-bottom, 0px), var(--safe-area-inset-bottom, 0px)) + 0.55rem)
+    max(1rem, env(safe-area-inset-left, 0px), var(--safe-area-inset-left, 0px));
+  background: linear-gradient(to top, rgba(247, 249, 252, 1) 58%, rgba(247, 249, 252, 0));
+}
+
+.bottom-nav-inner {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 32rem);
+  margin: 0 auto;
+  padding: 0.35rem;
+  border: 1px solid rgba(190, 199, 213, 0.75);
+  border-radius: 1.65rem;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 10px 30px rgba(50, 63, 84, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.bottom-nav-item {
+  display: flex;
+  min-width: 0;
+  min-height: 3.65rem;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22rem;
+  padding: 0.35rem 0.1rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: transparent;
+  color: #5d687a;
+}
+
+.bottom-nav-item svg {
+  width: 1.22rem;
+  height: 1.22rem;
+}
+
+.bottom-nav-item span {
+  overflow: hidden;
+  max-width: 100%;
+  font-size: clamp(0.64rem, 2.8vw, 0.78rem);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bottom-nav-item-active {
+  background: #e6e9ef;
+  color: #152037;
+}
+
+@media (max-width: 360px) {
+  .wallet-content {
+    padding-right: 0.72rem;
+    padding-left: 0.72rem;
+  }
+
+  .account-section {
+    padding-right: 0.62rem;
+    padding-left: 0.62rem;
+  }
+
+  .account-grid {
+    gap: 0.42rem;
+  }
+}
+
+@media (min-height: 780px) {
+  .category-stack {
+    gap: 0.88rem;
+  }
+}

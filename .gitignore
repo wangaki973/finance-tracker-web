@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.env
+.env.local
+.DS_Store
+.codex-tmp/
+*.tsbuildinfo
+firestore-debug.log
+test-results/
+playwright-report/
+
+# 本地真实财务数据迁移源：仅保留在当前电脑，禁止提交或发布
+src/data/mindmap-import.ts
+
+# 安卓发布签名与私密配置
+*.jks
+*.keystore
+key.properties
+signing.properties
+密钥密码.txt
+android/key.properties
+android/keystore.properties
+
+# 本地发布产物
+release/*.apk
+release/*.aab
+release/latest.json
+
+# 早期本地素材／原型，不属于当前应用源码
+/思维导图.png
+/周边记录单文件版.html
+
+# 本机 Android Studio 工作区
+/android/.idea/

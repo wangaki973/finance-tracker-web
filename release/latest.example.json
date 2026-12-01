@@ -1,0 +1,11 @@
+{
+  "versionName": "2.0.2",
+  "versionCode": 9,
+  "minimumVersionCode": 7,
+  "apkUrl": "https://github.com/OWNER/REPOSITORY/releases/download/v2.0.2/my-wallet-2.0.2.apk",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "notes": [
+    "修复相同数据被误判为冲突",
+    "当前账户与删除记录差异分开显示"
+  ]
+}
